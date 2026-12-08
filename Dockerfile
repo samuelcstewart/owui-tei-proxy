@@ -9,7 +9,7 @@
 # shebang is baked at venv creation and must match a runtime path.
 
 # ---- Stage 1: builder -----------------------------------------------------
-FROM python:3.14-slim-bookworm AS builder
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.11.19 /uv /uvx /usr/local/bin/
 
@@ -26,7 +26,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-editable
 
 # ---- Stage 2: runtime -----------------------------------------------------
-FROM python:3.14-slim-bookworm AS runtime
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS runtime
 
 # Skip groupadd/useradd: they dynamically link libaudit.so.1, which
 # crashes under QEMU-user-static emulation on arm64 hosts. Writing

@@ -15,7 +15,28 @@
       "pinDigests": true
     },
     {
-      "description": "GitHub Actions updates land in one PR (automerge disabled globally)",
+      "description": "Automerge patch/digest updates after CI passes; Renovate merges directly because these repos have no branch protection. Minor and major updates remain manual.",
+      "matchUpdateTypes": [
+        "patch",
+        "digest",
+        "pinDigest"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "automergeStrategy": "rebase",
+      "platformAutomerge": false,
+      "ignoreTests": false
+    },
+    {
+      "description": "Minor and major updates require manual review",
+      "matchUpdateTypes": [
+        "minor",
+        "major"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "GitHub Actions updates land in one PR",
       "matchManagers": [
         "github-actions"
       ],
@@ -61,6 +82,5 @@
       ],
       "groupName": "python"
     }
-  ],
-  "automerge": false
+  ]
 }
